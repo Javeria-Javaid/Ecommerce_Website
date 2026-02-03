@@ -1,0 +1,75 @@
+.navbar {
+    position: fixed;
+    /* Changed from absolute to fixed for sticky behavior */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    /* Increased z-index */
+    padding: 30px 0;
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 15px 0;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+    backdrop-filter: blur(10px);
+}
+
+.navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar-logo {
+    display: flex;
+    align-items: center;
+}
+
+.navbar.scrolled .logo-text {
+    font-size: 1.5rem;
+}
+
+.logo-text {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--color-text-main);
+    transition: font-size 0.3s ease;
+}
+
+.navbar-links {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+.nav-link {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-text-main);
+    opacity: 0.8;
+    transition: opacity 0.3s;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.nav-link:hover {
+    opacity: 1;
+}
+
+/* Button styling is handled by global .btn classes or specific overrides here */
+.navbar-links .btn {
+    padding: 10px 24px;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .navbar-links {
+        display: none;
+        /* Mobile menu implementation would go here */
+    }
+}

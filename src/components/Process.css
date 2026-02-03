@@ -1,0 +1,105 @@
+.process-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 60px;
+    max-width: 600px;
+}
+
+.process-content-wrapper {
+    display: flex;
+    gap: 40px;
+    align-items: stretch;
+}
+
+.process-left {
+    flex: 1;
+    position: relative;
+    min-height: 450px;
+}
+
+.process-right {
+    flex: 1.2;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.process-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.process-card {
+    background-color: white;
+    padding: 60px;
+    border-radius: var(--radius-lg);
+    height: 100%;
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.watermark-number {
+    position: absolute;
+    top: 30px;
+    left: 40px;
+    font-size: 8rem;
+    font-family: var(--font-serif);
+    color: #F5F2ED;
+    /* Subtle cream on white */
+    z-index: -1;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.process-card h3 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    margin-top: 40px;
+}
+
+.process-card p {
+    color: var(--color-text-muted);
+    line-height: 1.6;
+}
+
+/* Stack effect behind the main card */
+.process-card-stack {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-lg);
+    background-color: white;
+    z-index: 5;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.stack-1 {
+    transform: translateY(-15px) scale(0.95);
+    z-index: 9;
+    opacity: 0.8;
+}
+
+.stack-2 {
+    transform: translateY(-30px) scale(0.9);
+    z-index: 8;
+    opacity: 0.6;
+}
+
+@media (max-width: 768px) {
+    .process-content-wrapper {
+        flex-direction: column-reverse;
+    }
+
+    .process-left {
+        min-height: auto;
+    }
+
+    .process-img {
+        height: 300px;
+    }
+}

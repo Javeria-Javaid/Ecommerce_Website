@@ -1,0 +1,158 @@
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    gap: 24px;
+}
+
+.feature-card {
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.feature-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 2;
+}
+
+.feature-card p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    opacity: 0.8;
+    position: relative;
+    z-index: 2;
+}
+
+/* Specific Card Styles */
+.card-small {
+    min-height: 250px;
+}
+
+.bg-cream {
+    background-color: #EBE6DF;
+    color: var(--color-text-main);
+}
+
+.bg-dark {
+    background-color: #3C2F2F;
+    /* Dark brown/bronze tone */
+    background: linear-gradient(135deg, #3C2F2F 0%, #291F1F 100%);
+    color: white;
+}
+
+.card-large {
+    grid-column: 3 / 4;
+    grid-row: 1 / 2;
+    /* Occupies top right */
+    min-height: 250px;
+}
+
+/* Adjusting layout to match the masonry vibe better:
+   Row 1: Small (1), Small (1), Large (1)
+   Row 2: Wide (1.5), Wide (1.5)
+*/
+
+.card-wide {
+    grid-column: span 1;
+    /* Actually let's make the last two span 1.5 or just rearrange */
+    min-height: 300px;
+    color: white;
+}
+
+/* Let's refine grid for 5 items:
+   Top Row: Item 1, Item 2, Item 3 (All equal width cols)
+   Bottom Row: Item 4 (Span 1.5), Item 5 (Span 1.5) ? No grid doesn't work like that easily without complex CSS.
+   
+   Better Layout:
+   Col 1: Small 1
+   Col 2: Small 2
+   Col 3: Large Dark
+   Row 2: Wide 1 (Span 2?), Wide 2 (Span 1?)
+   
+   Let's do:
+   Grid cols: 4
+   Top Row: Small (1), Small (1), Large (2)
+   Bottom Row: Wide (2), Wide (2)
+*/
+
+.features-grid {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.card-small {
+    grid-column: span 1;
+}
+
+.card-large {
+    grid-column: span 2;
+    grid-row: span 1;
+}
+
+.card-wide {
+    grid-column: span 2;
+}
+
+
+.card-bg-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    transition: transform 0.5s;
+}
+
+.feature-card:hover .card-bg-img {
+    transform: scale(1.05);
+}
+
+.card-content-overlay {
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+    margin: -30px;
+    /* Counteract padding */
+    padding: 30px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+/* Graphics for small cards */
+.card-graphic {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    opacity: 0.1;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+@media (max-width: 900px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card-small,
+    .card-large,
+    .card-wide {
+        grid-column: span 1;
+    }
+}
