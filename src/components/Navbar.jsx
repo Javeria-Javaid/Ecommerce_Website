@@ -30,8 +30,12 @@ const Navbar = () => {
 
         <div className="navbar-links">
           <Link to="/" className="nav-link text-sans">Home</Link>
+          <a href="#who-we-are" className="nav-link text-sans">Who we are</a>
+          <a href="#boutique" className="nav-link text-sans">The Boutique</a>
+          <a href="#process" className="nav-link text-sans">Our Process</a>
+          <a href="#why-choose" className="nav-link text-sans">Why choose us</a>
+          <a href="#contact" className="nav-link text-sans">Contact Us</a>
           <Link to="/admin" className="nav-link text-sans">Admin</Link>
-          <a href="#collection" className="nav-link text-sans">Collection</a>
           <button className="btn btn-primary">Shop Now</button>
         </div>
       </div>
